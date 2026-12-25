@@ -22,5 +22,5 @@ for name in ['cover.png','title.png','venues.png']:
     game=game.replace(ref,'assets/'+name)
     shutil.copyfile(source,dest/'assets'/name)
 payload=base64.b64encode(gzip.compress(game.encode(),mtime=0)).decode()
-html=(html[:m.start(1)]+payload+html[m.end(1):]).replace('img-src data:',"img-src 'self' data:")
+html=(html[:m.start(1)]+payload+html[m.end(1):]).replace('img-src data:',"img-src 'self' https://*.cdn.hf.co data:")
 f.write_bytes(html.encode())
