@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#051430">
+<title>百米征途 · 100M SPRINT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+<section id="home">
+<div id="poster"></div>
+<div class="wind" aria-hidden="true"></div>
+<div class="brand"><svg viewBox="0 0 52 36"><path d="M0 4h49L23 32H12L31 12H8zm0 12h22L7 32H0l8-10H4Z"/></svg>100M <i>SPRINT</i></div>
+<div class="entry">
+<h1><img src="assets/title.png" alt="百米征途"></h1>
+<div class="tag"><b class="slashes"></b>从社区起跑，冲向奥运之巅</div>
+<div class="menu">
+<button id="start" class="action hot" data-act="career"></button>
+<div class="pair">
+<button class="action" data-act="practice" data-icon="watch">计时练习</button>
+<button class="action" data-act="records" data-icon="records">生涯档案</button>
+</div></div>
+</div>
+<nav id="path" aria-label="生涯赛程"></nav>
+</section>
+<section hidden id="race">
+<canvas id="canvas"></canvas>
+<div id="hud"><div id="meet"></div><div id="clock"></div><div id="progress"><i></i></div></div>
+<div id="cue" role="status"></div>
+<div id="dashboard">
+<button data-step="0" aria-label="左脚"><kbd>←</kbd> 左脚 <kbd>A</kbd></button>
+<div id="meters"><div id="stats"></div><div id="beat"><i></i></div><div id="feedback"></div></div>
+<button data-step="1" aria-label="右脚"><kbd>D</kbd> 右脚 <kbd>→</kbd></button>
+</div>
+</section>
+<div id="tools"></div>
+<div id="shade" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+</main>
+<script src="engine.js"></script><script src="draw.js"></script><script src="game.js"></script>
+</body></html>

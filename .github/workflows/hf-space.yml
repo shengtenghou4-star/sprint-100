@@ -1,0 +1,42 @@
+name: Hugging Face Space
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hf-static-space
+  cancel-in-progress: false
+jobs:
+  static:
+    if: github.repository == 'shengtenghou4-star/sprint-100' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Build and validate allowlisted files
+        run: |
+          python3 build.py
+          python3 .hf/build.py hf-site
+      - name: Report pending authorization
+        if: vars.HF_OWNER == ''
+        run: echo "Static build only. Configure an HF_SPACE_WRITE secret and HF_OWNER variable to publish." >> "$GITHUB_STEP_SUMMARY"
+      - name: Install the Hub client
+        if: vars.HF_OWNER != ''
+        run: python3 -m pip install --quiet "huggingface_hub==1.12.0"
+      - name: Update the existing Space
+        if: vars.HF_OWNER != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_SPACE_WRITE }}
+          HF_OWNER: ${{ vars.HF_OWNER }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi()
+          api.upload_folder(repo_type="space", repo_id=os.environ["HF_OWNER"]+"/sprint-100",
+              folder_path="hf-site", commit_message="Sync "+os.environ["GITHUB_SHA"][:12])
+          PY
